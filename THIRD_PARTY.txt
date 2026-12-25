@@ -1,0 +1,25 @@
+Hydrargyrum contains or uses the following third-party work.
+
+Photospotting
+  Image model CLIP ViT-L/14, trained by OpenCLIP on LAION-400M (MIT License).
+    https://github.com/mlfoundations/open_clip
+  Country and city weights: trained for this project with photos from Google Landmarks v2
+  (images under free licences from Wikimedia Commons, labels CC BY 4.0).
+    The photos themselves are not included.
+  ONNX Runtime Web by Microsoft (MIT License).
+    https://github.com/microsoft/onnxruntime
+  World map: Natural Earth (public domain) via world-atlas and topojson-client by Michael Bostock (ISC License).
+  Text recognition: PP-OCRv3 by PaddlePaddle, ONNX version from RapidOCR (Apache License 2.0).
+    https://github.com/PaddlePaddle/PaddleOCR, https://github.com/RapidAI/RapidOCR
+    https://www.apache.org/licenses/LICENSE-2.0
+  Cities and country names on signs: GeoNames (CC BY 4.0), https://www.geonames.org
+
+Eye-Tracking
+  MediaPipe Tasks Vision and the Face Landmarker model by Google (Apache License 2.0).
+    https://github.com/google-ai-edge/mediapipe
+    https://www.apache.org/licenses/LICENSE-2.0
+
+Interface
+  Electron (MIT License), https://github.com/electron/electron
+  three.js (MIT License), https://github.com/mrdoob/three.js
+  Barlow Semi Condensed typeface via Fontsource (SIL Open Font License 1.1).

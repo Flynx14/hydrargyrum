@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src blob: mediastream:; connect-src 'self' blob:">
+<title>Hydrargyrum</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-stage="gallery">
+<header>
+  <svg class="drop" viewBox="0 0 40 40" aria-hidden="true">
+    <defs><radialGradient id="hgd" cx=".36" cy=".3" r=".8"><stop offset="0" stop-color="#fff"/><stop offset=".32" stop-color="#cfd6da"/><stop offset=".62" stop-color="#6d7b85"/><stop offset=".84" stop-color="#c4cdd2"/><stop offset="1" stop-color="#46535c"/></radialGradient></defs>
+    <circle cx="18" cy="22" r="14" fill="url(#hgd)"/><circle cx="34" cy="9" r="4.4" fill="url(#hgd)"/>
+  </svg>
+  <h1 id="title">Hydrargyrum</h1>
+  <p id="status" role="status"></p>
+  <button id="again" class="quiet" hidden>New try</button>
+  <button id="terms" class="quiet" hidden>Terms of use</button>
+  <button id="home" hidden>Back to gallery</button>
+</header>
+
+<main id="gallery">
+  <canvas id="shapes" aria-hidden="true"></canvas>
+  <nav id="labels" aria-label="Tools"></nav>
+</main>
+
+<main id="tool"></main>
+
+<main id="start">
+  <div class="intro">
+    <h2>Which number is under the cup?</h2>
+    <p>Hydrargyrum hears every hit of the die, rebuilds its flight in 3D and names a number before the cup goes up.</p>
+    <div class="actions">
+      <button id="pick" class="main">Open video</button>
+      <button id="camera">Record with camera</button>
+    </div>
+    <input id="file" type="file" accept="video/*,.mkv" hidden>
+    <p id="start-error" class="error" role="alert"></p>
+  </div>
+  <div class="howto">
+    <h3>How to film it</h3>
+    <ul>
+      <li>Put the die on a hard table and film it briefly without the cup.</li>
+      <li>Cover it with the cup and shake for two to five seconds. Do not talk.</li>
+      <li>Hold still, then lift the cup. Keep the camera running.</li>
+    </ul>
+    <p>You can also drag the video into this window.</p>
+  </div>
+</main>
+
+<main id="record">
+  <div class="viewfinder"><video id="live" muted playsinline></video></div>
+  <div class="recbar">
+    <button id="rec" class="main">Start recording</button>
+    <button id="rec-cancel">Cancel</button>
+    <p id="rec-text">Show the die first. Recording stops after 20 seconds at most.</p>
+  </div>
+</main>
+
+<main id="lab">
+  <section class="pane" id="real" aria-label="Video">
+    <video id="video" playsinline></video>
+    <div id="mark" hidden></div>
+    <p class="chip" id="real-chip"></p>
+  </section>
+  <section class="pane" id="simpane" aria-label="3D model">
+    <canvas id="scene"></canvas>
+    <svg id="leader"><line></line></svg>
+    <p id="tag"></p>
+    <ol id="odds"></ol>
+    <p class="chip" id="sim-chip"></p>
+    <div id="setup">
+      <h2>Which number is on top at the start?</h2>
+      <p id="setup-hint"></p>
+      <div class="numbers" id="start-numbers"></div>
+      <button id="unknown" class="quiet">You cannot see it</button>
+      <button id="analyse" class="main" disabled>Analyse video</button>
+    </div>
+    <div id="busy"><p id="busy-text"></p><progress id="busy-bar" max="1" value="0"></progress></div>
+  </section>
+  <section id="time" aria-label="Timeline">
+    <canvas id="timeline"></canvas>
+  </section>
+  <section id="dock">
+    <div id="controls">
+      <button id="play">Play</button>
+      <button id="slow" aria-pressed="false">Slow motion</button>
+      <label>Sensitivity <input id="sens" type="range" min="0" max="1" step="0.05" value="0.75"></label>
+    </div>
+    <div id="verdict" aria-live="polite"></div>
+  </section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>

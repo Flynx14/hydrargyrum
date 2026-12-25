@@ -1,0 +1,51 @@
+{
+  "name": "hydrargyrum",
+  "productName": "Hydrargyrum",
+  "version": "1.4.0",
+  "description": "Gallery of tools: Dice, Eye-Tracking, Photospotting, Voice, Vault, Hidden Text and Enigma",
+  "private": true,
+  "main": "src/main.js",
+  "scripts": {
+    "build": "node build.mjs",
+    "start": "npm run build && electron .",
+    "test": "node --test test/core.test.mjs",
+    "dist": "npm run build && electron-builder --win"
+  },
+  "devDependencies": {
+    "@fontsource/barlow-semi-condensed": "^5.3.1",
+    "@mediapipe/tasks-vision": "^1.5.0",
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0",
+    "esbuild": "^0.28.2",
+    "onnxruntime-web": "^1.31.1",
+    "playwright-core": "^1.66.1",
+    "three": "^0.188.0",
+    "topojson-client": "^3.1.0",
+    "world-atlas": "^2.0.2"
+  },
+  "build": {
+    "appId": "app.hydrargyrum",
+    "files": [
+      "src/main.js",
+      "src/preload.js",
+      "src/vault.js",
+      "dist-ui/**",
+      "assets/icon.png"
+    ],
+    "electronLanguages": [
+      "en-US"
+    ],
+    "win": {
+      "target": [
+        "portable"
+      ],
+      "icon": "assets/icon.png"
+    },
+    "portable": {
+      "artifactName": "Hydrargyrum.exe"
+    },
+    "directories": {
+      "output": "release"
+    }
+  }
+}
