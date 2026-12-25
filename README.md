@@ -49,6 +49,6 @@ The finished `Hydrargyrum.exe` is about 350 MB and needs no installation. It unp
 - `assets/ocr/`: text recognition for signs
 - `test/`: automated tests
 
-## Licence
+## Third-party work
 
-The code of Hydrargyrum is available under the [MIT License](LICENSE). Bundled models, map data and libraries keep their own licences, listed in [THIRD_PARTY.txt](THIRD_PARTY.txt).
+Models, map data and libraries are listed with their licences in [THIRD_PARTY.txt](THIRD_PARTY.txt).

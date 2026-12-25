@@ -3,7 +3,6 @@
   "productName": "Hydrargyrum",
   "version": "1.4.0",
   "description": "Gallery of tools: Dice, Eye-Tracking, Photospotting, Voice, Vault, Hidden Text and Enigma",
-  "license": "MIT",
   "private": true,
   "main": "src/main.js",
   "scripts": {
